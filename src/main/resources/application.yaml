@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: erp-gate-way
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: erp-report
+              uri: http://localhost:8082
+              predicates:
+                - Path=/report/**
+              filters:
+                - StripPrefix=1
+                - AddRequestHeader=X-GATEWAY-KEY,my-secret-
+                
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8081/eureka/
